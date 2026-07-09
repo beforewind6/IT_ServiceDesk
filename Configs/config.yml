@@ -1,0 +1,6 @@
+model_name: qwen-plus
+embedding_name: text-embedding-v3
+# 替换为你的 API Key，或设置环境变量 IT_API_KEY
+api_key: "your-api-key-here"
+base_url: "https://ws-imef8ansvn2b6583.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+ticket_prompt_path: prompts/ticket_prompt.txt

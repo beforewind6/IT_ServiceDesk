@@ -1,0 +1,39 @@
+企业网络与基础设施指南
+
+一、网络架构概述
+公司网络采用"核心-汇聚-接入"三层架构。核心层采用双机热备模式，关键链路带宽为10Gbps。互联网出口采用电信+联通双线BGP，合计带宽1Gbps。办公区到服务器区的网络延迟低于2ms。
+
+二、WiFi网络
+1. SSID名称：办公区"Company-Staff"（5GHz优先），访客区"Company-Guest"（限速10Mbps）。
+2. 覆盖范围：所有办公区域、会议室、茶水间均已覆盖WiFi 6（802.11ax）。
+3. 会议室无线投屏：支持AirPlay和Miracast，需连接会议室专属WiFi"Company-Meeting"。
+4. 信号问题报修：如发现办公位信号低于-65dBm，请联系IT部门增设AP。
+
+三、VPN远程接入
+1. VPN服务器地址：vpn.company.com，端口：WireGuard 51820，OpenVPN 1194。
+2. 客户端下载：企业微信工作台 -> IT服务 -> VPN客户端下载。支持Windows、macOS、iOS、Android。
+3. 连接方式：推荐WireGuard（速度快、省电），备选OpenVPN（穿透性好）。
+4. 并发限制：每人最多2个设备同时在线。最大在线时长24小时，超时自动断开需重连。
+5. VPN网段：10.100.0.0/24，连接后可访问内网全部资源（服务器区、NAS、打印机）。
+
+四、内部系统访问入口
+1. GitLab代码仓库：gitlab.company.com（内网直接访问，外网需VPN）
+2. Jira项目管理：jira.company.com
+3. Confluence知识库：wiki.company.com，IT相关文档路径 /display/IT/
+4. NAS文件服务器：\\nas-server.company.com\shared（Windows）或 smb://nas-server.company.com/shared（Mac）
+5. 堡垒机：bastion.company.com，SSH端口2222，RDP端口3389
+6. 监控平台：Grafana dashboard.grafana.company.com，告警推送至企业微信。
+
+五、常见网络问题自查
+1. 无法上网：先检查是否获取到正确IP（开始-运行-cmd-ipconfig），正常IP为10.10.x.x。如获取到169.254.x.x，表示DHCP失败，联系IT。
+2. 访问特定网站失败：可能是被防火墙策略拦截，如需访问请在企业微信提交"网络访问例外申请"，注明URL和业务理由。
+3. 网速慢：先测速（speedtest.cn），对比基准值（有线≥100Mbps，WiFi≥50Mbps）。低于基准值联系IT排查。
+4. 打印机不可用：ping打印机IP（10.10.1.50或10.10.2.50），不通则检查本机是否在同一网段。
+5. VPN连接成功但无法访问内网：检查路由表（route print），确认10.0.0.0网段流量走VPN隧道。
+
+六、服务器与机房
+1. 核心机房位于总部B1层，采用N+1冗余设计，UPS续航≥2小时，柴油发电机备用。
+2. 虚拟化平台：vSphere 8.0集群，共计48台物理服务器，支持vMotion自动负载均衡。
+3. 存储：Pure Storage全闪阵列，可用容量500TB，IOPS≥50万。
+4. 备份系统：Veeam Backup & Replication，每日增量、每周全量，异地备份复制至灾备机房。
+5. 机房环境监控：温度22±2°C，湿度45%-55%，动环系统实时告警。
